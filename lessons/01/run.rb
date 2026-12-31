@@ -30,9 +30,14 @@ def z3_search(pay, model)
     return
   end
 
-  puts "[3] Z3: 反例を見つけた！"
+  puts "[3] Z3: 反例を見つけた！ 本物の Ruby のコードに入れてみると…"
   puts "    合計 #{low} 円の人の支払い → #{pay.call(low)} 円"
-  puts "    合計 #{high} 円の人の支払い → #{pay.call(high)} 円  ← 高い買い物なのに支払いが少ない"
+  puts "    合計 #{high} 円の人の支払い → #{pay.call(high)} 円"
+  if pay.call(low) > pay.call(high)
+    puts "    → 高い買い物なのに支払いが少ない。本物のコードのバグだと確かめられた"
+  else
+    puts "    → 本物のコードでは約束が破れていない。モデルが実物とずれている"
+  end
 end
 
 puts "=== レッスン 01: テストでは見つからないバグを Z3 が見つける ==="

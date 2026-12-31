@@ -24,12 +24,16 @@ def model_check(people:, lock:)
     return
   end
 
-  puts "    #{people} 人: 約束が破れる手順を見つけた！"
+  puts "    #{people} 人: #{result.status == :broken ? '約束が破れる' : '誰も進めなくなる'}手順を見つけた！"
   result.trace.each.with_index(1) do |(text, state), number|
-    puts "      手順#{number}: #{text}"
+    puts "      手順#{number}  #{text}"
     puts "             残高 #{state.balance} 円 + 渡した金額 #{state.paid} 円 = #{state.balance + state.paid} 円"
   end
-  puts "      → 100 円しかない口座から、合計 #{result.trace.last.last.paid} 円を渡してしまった"
+  if result.status == :broken
+    puts "      → 100 円しかない口座から、合計 #{result.trace.last.last.paid} 円を渡してしまった"
+  else
+    puts "      → まだ終わっていない人がいるのに、誰も次へ進めない（デッドロック）"
+  end
 end
 
 puts "=== レッスン 03: 並行処理のバグをモデル検査で見つける ==="
